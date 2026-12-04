@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Carbon\CarbonImmutable;
+use Digitonic\DrawHouse\DTO\Edition;
 use Digitonic\DrawHouse\DTO\Game;
 use Digitonic\DrawHouse\DTO\Player;
 use Digitonic\DrawHouse\DTO\Round;
@@ -69,6 +70,21 @@ it('normalises the string-typed game fields and round ticket price', function ()
         ->and($game->myEdition()?->slug)->toBe('acme-weekly')
         ->and($game->editions[1]->isMine)->toBeFalse()
         ->and($game->editions[1]->affiliateId)->toBe(33);
+});
+
+it('reads an edition\'s description and SEO fields when the catalogue sends them', function () {
+    $edition = Edition::fromArray([
+        'id' => 501, 'affiliateId' => 35, 'name' => 'Acme Weekly', 'slug' => 'acme-weekly', 'isMine' => true,
+        'description' => '## Acme Weekly', 'seoTitle' => 'Win with Acme', 'seoDescription' => 'Enter the Acme weekly draw.',
+    ]);
+    $without = Edition::fromArray(['id' => 502, 'name' => 'Acme Weekly']);
+
+    expect($edition->description)->toBe('## Acme Weekly')
+        ->and($edition->seoTitle)->toBe('Win with Acme')
+        ->and($edition->seoDescription)->toBe('Enter the Acme weekly draw.')
+        ->and($without->description)->toBeNull()
+        ->and($without->seoTitle)->toBeNull()
+        ->and($without->seoDescription)->toBeNull();
 });
 
 it('treats omitted optional fields as absent rather than failing', function () {

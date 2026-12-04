@@ -201,6 +201,9 @@ it('parses the recorded live draws', function () {
             ->and($draw->countdownTarget())->not->toBeNull()
             ->and($draw->asOf)->not->toBeNull();
 
+        expect($draw->edition->seoTitle === null || is_string($draw->edition->seoTitle))->toBeTrue()
+            ->and($draw->edition->updatedAt === null || $draw->edition->updatedAt->isPast())->toBeTrue();
+
         foreach ($draw->prizes as $prize) {
             expect($prize->type)->not->toBeNull('prize type did not parse: '.json_encode($prize->raw['type'] ?? null));
         }

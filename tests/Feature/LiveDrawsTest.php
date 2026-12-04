@@ -25,6 +25,39 @@ beforeEach(fn () => seedTokens());
 // DTO
 // ---------------------------------------------------------------------------
 
+it('parses the edition\'s SEO fields, reveal mechanic and own images', function () {
+    $d = LiveDraw::fromArray(liveDrawFixture(overrides: ['edition' => [
+        'description' => "## Win a car\n\n- **Electric:** 300 miles",
+        'seoTitle' => 'Win an Electric Hatchback',
+        'seoDescription' => 'Enter to win an electric hatchback.',
+        'revealMechanic' => 'SCAN',
+        'state' => 'ACTIVE',
+        'isDefault' => true,
+        'images' => ['promo' => ['base' => 'https://cdn.example/promo.jpg', 'promoHidden' => true]],
+        'createdAt' => '2026-12-03T10:27:10.518975Z',
+        'updatedAt' => '2026-12-04T11:35:37.266443Z',
+    ]]));
+
+    expect($d->edition->description)->toBe("## Win a car\n\n- **Electric:** 300 miles")
+        ->and($d->edition->seoTitle)->toBe('Win an Electric Hatchback')
+        ->and($d->edition->seoDescription)->toBe('Enter to win an electric hatchback.')
+        ->and($d->edition->hasSeo())->toBeTrue()
+        ->and($d->edition->revealMechanic)->toBe('SCAN')
+        ->and($d->edition->state)->toBe('ACTIVE')
+        ->and($d->edition->isDefault)->toBeTrue()
+        ->and($d->edition->images['promo']->base)->toBe('https://cdn.example/promo.jpg')
+        ->and($d->edition->createdAt?->toIso8601ZuluString())->toBe('2026-12-03T10:27:10Z')
+        ->and($d->edition->updatedAt?->toIso8601ZuluString())->toBe('2026-12-04T11:35:37Z');
+});
+
+it('treats blank SEO fields as not written', function () {
+    $d = LiveDraw::fromArray(liveDrawFixture(overrides: ['edition' => ['seoTitle' => '', 'seoDescription' => '  ']]));
+
+    expect($d->edition->seoTitle)->toBeNull()
+        ->and($d->edition->seoDescription)->toBeNull()
+        ->and($d->edition->hasSeo())->toBeFalse();
+});
+
 it('parses every field of a v1.2 live draw', function () {
     $d = LiveDraw::fromArray(liveDrawFixture());
 
@@ -40,6 +73,12 @@ it('parses every field of a v1.2 live draw', function () {
         ->and($d->edition->slug)->toBe('acme-september-draw')
         ->and($d->edition->description)->toBe('Win a car and support a good cause.')
         ->and($d->edition->url)->toBe('https://acme.example/prize-draw/acme-september-draw');
+
+    // Fields from before the edition's SEO were added default to null.
+    expect($d->edition->seoTitle)->toBeNull()
+        ->and($d->edition->seoDescription)->toBeNull()
+        ->and($d->edition->hasSeo())->toBeFalse()
+        ->and($d->edition->images)->toBe([]);
 
     expect($d->images)->toHaveKeys(['hero', 'lobby-card'])
         ->and($d->images['hero'])->toBeInstanceOf(ImageSet::class)
