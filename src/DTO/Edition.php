@@ -19,6 +19,9 @@ final readonly class Edition
      * @param  string|null  $slug  Used in the prize-draw link.
      * @param  bool|null  $isDefault  The owning partner's default edition of the game.
      * @param  bool|null  $isMine  Belongs to the requesting affiliateId.
+     * @param  string|null  $description  The prize-draw page's product description, in Markdown. The catalogue does not send it at present (the live feed does): null until it does.
+     * @param  string|null  $seoTitle  The page's `<title>`. As $description.
+     * @param  string|null  $seoDescription  The page's meta description. As $description.
      * @param  array<string, mixed>  $raw
      */
     public function __construct(
@@ -28,6 +31,9 @@ final readonly class Edition
         public ?string $slug,
         public ?bool $isDefault,
         public ?bool $isMine,
+        public ?string $description = null,
+        public ?string $seoTitle = null,
+        public ?string $seoDescription = null,
         public array $raw = [],
     ) {}
 
@@ -43,6 +49,9 @@ final readonly class Edition
             slug: Parse::string($data['slug'] ?? null),
             isDefault: Parse::bool($data['isDefault'] ?? null),
             isMine: Parse::bool($data['isMine'] ?? null),
+            description: Parse::nonEmptyString($data['description'] ?? null),
+            seoTitle: Parse::nonEmptyString($data['seoTitle'] ?? null),
+            seoDescription: Parse::nonEmptyString($data['seoDescription'] ?? null),
             raw: $data,
         );
     }

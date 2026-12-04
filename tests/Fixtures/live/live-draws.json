@@ -17,7 +17,21 @@
                         "id": 310,
                         "name": "Sample Instant Win",
                         "slug": "sample-instant-win",
-                        "url": "/prize-draw/sample-instant-win"
+                        "url": "/prize-draw/sample-instant-win",
+                        "description": "## Sample Instant Win\n\nSample description.",
+                        "seoTitle": "Sample SEO title",
+                        "seoDescription": "Sample SEO description.",
+                        "revealMechanic": "SCAN",
+                        "state": "ACTIVE",
+                        "isDefault": true,
+                        "images": {
+                            "promo": {
+                                "base": "https://cdn.example/promo.jpg",
+                                "promoHidden": true
+                            }
+                        },
+                        "createdAt": "2026-01-10T10:00:00Z",
+                        "updatedAt": "2026-01-14T10:00:00Z"
                     },
                     "images": {
                         "lobby-card": {

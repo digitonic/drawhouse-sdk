@@ -2,6 +2,13 @@
 
 All notable changes to `digitonic/drawhouse-sdk`. Versions follow [semver](https://semver.org).
 
+## 1.7.0 — 2026-12-04
+
+No breaking changes: the new constructor parameters are optional and come before `$raw`.
+
+- **Edition SEO and content on the live feed**: `LiveEdition` now reads `seoTitle` and `seoDescription` (the prize-draw page's `<title>` and meta description, null until DrawHouse write them; blank counts as not written), `revealMechanic` (kept as a string: `SCAN`, `SCRATCH`, `SPIN`, …), `state`, `isDefault`, the edition's own `images` (as `ImageSet`s, keyed by surface, such as `promo`), `createdAt` and `updatedAt`. New `LiveEdition::hasSeo()`. `description` was already read; it is the page's product description, in Markdown.
+- **Catalogue editions**: `Edition` reads `description`, `seoTitle` and `seoDescription` when the games catalogue sends them. It does not at present, so they are null there until DrawHouse add them; read them from the live feed meanwhile.
+
 ## 1.6.1 — 2026-11-18
 
 Fixes the cash-alternative rule from 1.6.0 to match DrawHouse's own prize-draw pages (`resolveDrawCashAlternative` in their front end), so a partner shows the same figure as the brand's site.

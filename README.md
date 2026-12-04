@@ -271,6 +271,8 @@ $draw = DrawHouse::liveDraw($gameId);               // GET /v2/partners/charity-
 
 $draw->gameId; $draw->gameName; $draw->roundId; $draw->roundState; $draw->entryType;
 $draw->edition->name; ->slug; ->description; ->url;        // deep link to your prize-draw page — send traffic here
+$draw->edition->seoTitle; ->seoDescription;               // the page's <title> and meta description; null until written (hasSeo())
+$draw->edition->revealMechanic; ->state; ->images; ->updatedAt;   // description is Markdown
 $draw->images['hero']->base; ->variants['2x'];              // surface => ImageSet; $draw->image('hero', '2x')
 $draw->tickets->price;                                      // STRING "5.00" (->priceAmount() for a float)
 $draw->tickets->max; ->sold; ->available; ->maxPerPlayer;   // ints, exact; "tickets left" is ->available
