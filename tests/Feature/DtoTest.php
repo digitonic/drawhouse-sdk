@@ -5,10 +5,13 @@ declare(strict_types=1);
 use Carbon\CarbonImmutable;
 use Digitonic\DrawHouse\DTO\Edition;
 use Digitonic\DrawHouse\DTO\Game;
+use Digitonic\DrawHouse\DTO\LiveDraws\LivePrize;
 use Digitonic\DrawHouse\DTO\Player;
+use Digitonic\DrawHouse\DTO\Prize;
 use Digitonic\DrawHouse\DTO\Round;
 use Digitonic\DrawHouse\DTO\Ticket;
 use Digitonic\DrawHouse\Enums\GameState;
+use Digitonic\DrawHouse\Enums\InstantWinPrizeType;
 use Digitonic\DrawHouse\Enums\PrizeCategory;
 use Digitonic\DrawHouse\Enums\PrizeType;
 use Digitonic\DrawHouse\Enums\RaffleEntryType;
@@ -141,7 +144,19 @@ it('parses every documented round state and every documented enum value', functi
         ->and(RoundState::VOID->isActive())->toBeFalse();
 });
 
-it('parses the v1.2 prize type and category values, and keeps the v1.0 INSTANT_* spellings parsing', function () {
+it('parses every prize type and category DrawHouse send', function (string $category) {
+    $data = ['name' => 'A prize', 'type' => "INSTANT_{$category}", 'category' => $category, 'amount' => 100];
+
+    foreach ([Prize::fromArray($data), LivePrize::fromArray($data)] as $prize) {
+        expect($prize->type?->value)->toBe("INSTANT_{$category}")
+            ->and($prize->type?->isInstant())->toBeTrue()
+            ->and($prize->category?->value)->toBe($category);
+    }
+
+    expect(InstantWinPrizeType::tryFrom("INSTANT_{$category}"))->not->toBeNull();
+})->with(['CASH', 'SITE_CREDIT', 'PHYSICAL', 'PHYSICAL_NO_VAT', 'VOUCHER', 'VOUCHER_VAT']);
+
+it('parses the v1.2 prize type and category values, plain and prefixed', function () {
     expect(PrizeType::from('INSTANT')->isInstant())->toBeTrue()
         ->and(PrizeType::INSTANT->isLegacy())->toBeFalse()
         ->and(PrizeType::DRAW->isDraw())->toBeTrue()

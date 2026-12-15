@@ -2,6 +2,13 @@
 
 All notable changes to `digitonic/drawhouse-sdk`. Versions follow [semver](https://semver.org).
 
+## 1.8.0 — 2026-12-15
+
+No cases are removed. A `match` over these enums without a `default` needs arms for the new cases.
+
+- **Prize types and categories the live API sends**: `PrizeType` gains `INSTANT_PHYSICAL_NO_VAT`, `INSTANT_VOUCHER` and `INSTANT_VOUCHER_VAT`; `PrizeCategory` gains `PHYSICAL_NO_VAT` and `VOUCHER_VAT`; `InstantWinPrizeType` gains `INSTANT_PHYSICAL_NO_VAT` and `INSTANT_VOUCHER_VAT`. They parsed as null before, so instant-win cars, holidays, gold bars and vouchers had no type. DrawHouse confirmed the full lists in December 2026; the VAT variants differ only in tax treatment at settlement.
+- **`INSTANT_*` types are no longer deprecated**: they are what DrawHouse send. `PrizeType::isLegacy()` is deprecated instead; use `isInstant()`.
+
 ## 1.7.0 — 2026-12-04
 
 No breaking changes: the new constructor parameters are optional and come before `$raw`.

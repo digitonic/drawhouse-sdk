@@ -219,8 +219,8 @@ foreach (DrawHouse::allGames(Participation::JOINED) as $game) {
     $round?->ticketPrice;                  // float (wire: "0.20")
     $round?->schedule->drawAt;             // CarbonImmutable — opensAt, drawAt, liveDrawAt, completesAt, cancelledAt
     $round?->nextTransition?->scheduledAt; // CarbonImmutable, with ->toState / ->state
-    $round?->prizes[0]->type;              // PrizeType: DRAW | INSTANT   (v1.0's INSTANT_* still parse, deprecated)
-    $round?->prizes[0]->category;          // PrizeCategory: PHYSICAL | CASH | SITE_CREDIT | VOUCHER
+    $round?->prizes[0]->type;              // PrizeType: DRAW | INSTANT_{category}   (a plain INSTANT still parses)
+    $round?->prizes[0]->category;          // PrizeCategory: PHYSICAL | PHYSICAL_NO_VAT | CASH | SITE_CREDIT | VOUCHER | VOUCHER_VAT
     $round?->prizes[0]->soldCount;         // and ->totalAvailable, ->remaining(), ->amount
     $game->cashAlternative($round?->prizes[0]);   // ?float whole pounds: the cash a winner may take instead (see below)
 

@@ -16,8 +16,8 @@ use Digitonic\DrawHouse\Support\Parse;
 final readonly class LivePrize
 {
     /**
-     * @param  PrizeType|null  $type  DRAW or INSTANT.
-     * @param  PrizeCategory|null  $category  PHYSICAL, CASH, SITE_CREDIT or VOUCHER when set.
+     * @param  PrizeType|null  $type  DRAW, or INSTANT_ and the category.
+     * @param  PrizeCategory|null  $category  What kind of prize it is.
      * @param  float|null  $amount  Prize value. Omitted when not set.
      * @param  array<string, mixed>  $raw
      */
